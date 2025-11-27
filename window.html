@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+
+function mostrarInformacion() {
+// Mostrar información de la ventana
+console.log("URL actual: " + window.location.href);
+console.log("Ancho interno: " + window.innerWidth);
+console.log("Alto interno: " + window.innerHeight);
+// Redirigir a otra página después de 5 segundos
+setTimeout(() => {
+window.location.href = 'https://www.example.com';
+}, 5000);
+}
+
+function abrirVentana() {
+// Abrir una nueva ventana
+const nuevaVentana = window.open('', 'nuevaVentana', 'width=400,height=300');
+nuevaVentana.document.write('<p>Esta es una nueva ventana.</p>');
+// Mover la nueva ventana
+nuevaVentana.moveTo(100, 100);
+// Redimensionar la nueva ventana
+nuevaVentana.resizeTo(500, 400);
+// Cerrar la nueva ventana después de 3 segundos
+setTimeout(() => {
+nuevaVentana.close();
+}, 3000);
+}
+
+function almacenarDatos() {
+// Almacenar datos en localStorage
+windowlocalStoragesetItem('nombre','Juan');
+}
+
+function almacenarDatos() {
+// Almacenar datos en localStorage
+window.localStorage.setItem('nombre', 'Juan');
+console.log("Nombre almacenado: " + window.localStorage.getItem('nombre'));
+// Eliminar datos de localStorage
+window.localStorage.removeItem('nombre');
+}
+
+</script>
+
+</head>
+<body>
+
+    <button onclick="mostrarInformacion()">Mostrar Información</button>
+    <button onclick="abrirVentana()">Abrir Ventana</button>
+    <button onclick="almacenarDatos()">Almacenar Datos</button>
+
+</body>
+</html>

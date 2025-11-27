@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+
+            //te saca una alerta con espacio donde escribir
+            do{
+            var dia = parseInt(prompt("Ingresa un número del 0 al 6, donde 0 es Domingo:"));
+
+if(dia < 8 && dia >= 0){
+    let nombredia;
+    switch(dia){
+case 0:
+    nombredia = "Lunes";
+    break;
+    case 1:    nombredia = "Martes";
+
+    break;
+    case 2:    nombredia = "Miercoles";
+
+    break;
+    case 3:    nombredia = "Jueves";
+
+    break;
+    case 4:    nombredia = "Viernes";
+
+    break;
+    case 5:    nombredia = "Sabado";
+
+    break;
+    case 6:    nombredia = "Domingo";
+
+    break;
+    }
+console.log("Has elegido: " + nombredia);
+
+}else{
+    console.log("Numero incorrecto!");
+
+}
+//te lo saca solo por consola, en inspeccionar      instrucciones
+} while (dia > 6 || dia < 0);
+
+    </script>
+</body>
+</html>

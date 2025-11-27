@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tienda de cosas de animales</title>
+  <style>
+    :root{--accent:#2a9d8f;--muted:#6c757d;--card:#fff;--bg:#f5f7fa}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:var(--bg);color:#111}
+    header{background:linear-gradient(90deg,#ffffffcc,rgba(255,255,255,0.6));backdrop-filter:blur(4px);padding:18px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #e6edf0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#5bbdb3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    h1{font-size:18px;margin:0}
+    .actions{display:flex;gap:10px;align-items:center}
+    .search{padding:8px 10px;border-radius:10px;border:1px solid #dde6e9;min-width:220px}
+    .container{max-width:1100px;margin:22px auto;padding:0 18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(18,38,46,0.06);display:flex;flex-direction:column;gap:10px}
+    .thumb{height:140px;border-radius:10px;background:#eef6f4;display:flex;align-items:center;justify-content:center}
+    .title{font-weight:600}
+    .muted{color:var(--muted);font-size:13px}
+    .price{font-weight:700}
+    .controls{display:flex;gap:8px;margin-top:auto}
+    button{cursor:pointer;border:0;padding:8px 12px;border-radius:10px}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-ghost{background:#f6f9f9;border:1px solid #e6edf0}
+    .cart{position:relative}
+    .badge{position:absolute;top:-6px;right:-8px;background:#e76f51;color:#fff;border-radius:999px;padding:4px 7px;font-size:12px}
+    /* cart drawer */
+    .drawer{position:fixed;right:18px;top:70px;width:360px;max-width:92%;background:#fff;border-radius:12px;padding:14px;box-shadow:0 8px 30px rgba(15,30,40,0.12);transform:translateX(120%);transition:transform .22s ease;z-index:60}
+    .drawer.open{transform:translateX(0)}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #eef4f3}
+    .small-thumb{width:56px;height:56px;border-radius:8px;background:#eef6f4;display:flex;align-items:center;justify-content:center}
+    footer{max-width:1100px;margin:18px auto;padding:18px;color:var(--muted);font-size:14px}
+    @media (max-width:640px){.search{min-width:120px}.actions{gap:6px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">🐾</div>
+      <div>
+        <h1>Tienda Animal</h1>
+        <div class="muted">Todo para tu mascota</div>
+      </div>
+    </div>
+    <div class="actions">
+      <input id="search" class="search" placeholder="Buscar (pelota, comida, cama...)" />
+      <div class="cart">
+        <button id="openCart" title="Abrir carrito" class="btn-ghost">Ver carrito</button>
+        <div id="cartCount" class="badge" style="display:none">0</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2 style="margin:0">Productos destacados</h2>
+      <div class="muted">Selecciona y añade al carrito</div>
+    </section>
+
+    <section id="products" class="grid"></section>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <h3 style="margin:0 0 12px 0">Tu carrito</h3>
+    <div id="cartItems"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <div class="muted">Total:</div>
+      <div id="cartTotal" class="price">0 €</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button id="checkout" class="btn-primary">Finalizar compra</button>
+      <button id="closeCart" class="btn-ghost">Cerrar</button>
+    </div>
+  </aside>
+
+  <footer>
+    © Tienda Animal — Ejemplo educativo. Los pagos en esta demo no son reales.
+  </footer>
+
+  <script>
+    // Datos de ejemplo (puedes editar/desplegar desde aquí)
+    const products = [
+      {id:1,name:'Comida balanceada para perro 3kg',cat:'Comida',price:19.95,desc:'Nutrición completa para perros adultos.'},
+      {id:2,name:'Cama ortopédica mediana',cat:'Descanso',price:39.9,desc:'Cama cómoda y fácil de lavar.'},
+      {id:3,name:'Rascador para gatos',cat:'Juguete',price:24.5,desc:'Rascador alto con plataforma.'},
+      {id:4,name:'Correa retráctil 5m',cat:'Paseo',price:14.75,desc:'Correa resistente con freno.'},
+      {id:5,name:'Pelota interactiva',cat:'Juguete',price:9.5,desc:'Pelota con sorpresa para horas de juego.'},
+      {id:6,name:'Areteo para pájaros 2 niveles',cat:'Aves',price:29.99,desc:'Jaula y accesorios pequeños.'}
+    ];
+
+    // estado del carrito
+    const CART_KEY = 'tienda_animal_cart_v1';
+    let cart = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+
+    const productsEl = document.getElementById('products');
+    const cartCount = document.getElementById('cartCount');
+    const drawer = document.getElementById('drawer');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    function money(v){return v.toFixed(2)+' €'}
+
+    function renderProducts(list){
+      productsEl.innerHTML='';
+      list.forEach(p=>{
+        const card = document.createElement('div'); card.className='card';
+        card.innerHTML = `
+          <div class="thumb"><svg width="80" height="60" viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="60" rx="8" fill="#eef6f4"/></svg></div>
+          <div class="title">${p.name}</div>
+          <div class="muted">${p.cat} · ${p.desc}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div class="price">${money(p.price)}</div>
+          </div>
+          <div class="controls">
+            <button class="btn-primary" data-id="${p.id}">Añadir</button>
+            <button class="btn-ghost" data-id="${p.id}" onclick="viewProduct(${p.id})">Ver</button>
+          </div>
+        `;
+        productsEl.appendChild(card);
+      });
+      // listeners
+      document.querySelectorAll('.btn-primary').forEach(b=>b.addEventListener('click',()=>addToCart(Number(b.dataset.id))));
+    }
+
+    function addToCart(id,qty=1){
+      if(!cart[id]) cart[id]=0;
+      cart[id]+=qty;
+      saveCart();
+      flashCount();
+    }
+
+    function saveCart(){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); renderCart(); }
+
+    function renderCart(){
+      const ids = Object.keys(cart).map(Number);
+      cartItemsEl.innerHTML='';
+      if(ids.length===0){ cartItemsEl.innerHTML='<div class="muted">Tu carrito está vacío.</div>'; cartCount.style.display='none'; cartTotalEl.textContent='0 €'; return; }
+      let total=0;
+      ids.forEach(id=>{
+        const p = products.find(x=>x.id===id);
+        const q = cart[id];
+        total += p.price*q;
+        const row = document.createElement('div'); row.className='cart-item';
+        row.innerHTML = `
+          <div class="small-thumb"></div>
+          <div style="flex:1">
+            <div style="font-weight:600">${p.name}</div>
+            <div class="muted">${money(p.price)} x ${q}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <button onclick="changeQty(${id},1)" class="btn-ghost">+</button>
+            <button onclick="changeQty(${id},-1)" class="btn-ghost">−</button>
+          </div>
+        `;
+        cartItemsEl.appendChild(row);
+      });
+      cartTotalEl.textContent = money(total);
+      cartCount.style.display='block'; cartCount.textContent = ids.reduce((s,i)=>s+cart[i],0);
+    }
+
+    function changeQty(id,delta){
+      if(!cart[id]) return;
+      cart[id]+=delta;
+      if(cart[id]<=0) delete cart[id];
+      saveCart();
+    }
+
+    function flashCount(){
+      renderCart();
+      // pequeño efecto
+      cartCount.animate([{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:220});
+    }
+
+    function openDrawer(){ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); }
+    function closeDrawer(){ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); }
+
+    document.getElementById('openCart').addEventListener('click',()=>{ renderCart(); openDrawer(); });
+    document.getElementById('closeCart').addEventListener('click',closeDrawer);
+    document.getElementById('checkout').addEventListener('click',()=>{
+      if(Object.keys(cart).length===0){ alert('El carrito está vacío.'); return; }
+      // en demo: limpiar carrito y simular compra
+      alert('Gracias por tu compra — esto es una demo.'); cart = {}; saveCart(); closeDrawer();
+    });
+
+    // búsqueda simple
+    document.getElementById('search').addEventListener('input',e=>{
+      const q = e.target.value.trim().toLowerCase();
+      if(!q) return renderProducts(products);
+      renderProducts(products.filter(p=> (p.name+p.desc+p.cat).toLowerCase().includes(q)));
+    });
+
+    function viewProduct(id){ const p = products.find(x=>x.id===id); alert(p.name+"\n\n"+p.desc+"\nPrecio: "+money(p.price)); }
+
+    // iniciar
+    renderProducts(products);
+    renderCart();
+  </script>
+</body>
+</html>

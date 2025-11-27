@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="esp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComproOro</title>
+</head>
+
+<body>
+    <script>
+        $salida = false;
+        $plata = 43.63;
+        $oro = 106.41;
+        do {
+            console.log("Bienvenido al menú!!!");
+            console.log("1-Mostrar precios actuales por gramo");
+            console.log("2-Calcular el valor de una joya");
+            console.log("3-Actualizar precio oro");
+            console.log("4-Actualizar precio plata");
+            console.log("0-Salir D:");
+            $decision = prompt("Toma una de las decisiones de la consola");
+            switch ($decision) {
+                case "1":
+console.log("Precio oro: "+$oro);
+console.log("Precio plata: "+$plata);
+                    break;
+                case "2":
+$peso = prompt("Introduce el peso de tu joya en gramos");
+$material = prompt("Introduce el material(Oro = 1 | Plata = 2)");
+if($material == 1){
+    alert("El precio que te ofrecemos por tu joya de oro es "+ ($peso * $oro));
+}else if($material == 2){
+    alert("El precio que te ofrecemos por tu joya de plata es "+ ($peso * $plata));
+}else {
+    alert("Material invalido D:");
+};
+                    break;
+                case "3":
+$oro = prompt("Actualiza el precio del oro a tu gusto!")
+                    break;
+                case "4":
+$plata = prompt("Actualiza el precio de la plata a tu gusto!")
+
+                    break;
+                case "0":
+    $salida = true;
+console.log("Adiooooos :D");
+                    break;
+                default:
+                    console.log("Opcion invalida, intentalo de nuevo");
+                    break;
+            }
+        } while (!$salida);
+    </script>
+</body>
+
+</html>

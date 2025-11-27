@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var nombreProducto1 = "camiseta";
+        var precioProducto1 = "10";
+        var stockProducto1 = "10;";
+        var nombreProducto2 = "pantalon";
+        var precioProducto2 = "10";
+        var stockProducto2 = "10;";
+        var nombreProducto3 = "zapatillas";
+        var precioProducto3 = "10";
+        var stockProducto3 = "10;";
+        var historial = "historal";
+        var salir = false;
+        ; 
+
+       do {
+        console.log("Menu");
+        console.log("1. Ver Inventario");
+        console.log("2. Añade stock");
+        console.log("3. Registra ventas");
+        console.log("4. Historial");
+        console.log("5. Modificar precios");
+        console.log("0. Salir");
+        var decidir = prompt("Menu 1. Ver inventario  2. Añade stock 3. Registra ventas 4. Historial 5. Modificar precios Salir");
+
+        switch (decidir){
+            case "A":
+                VerInventario();
+            break;
+            case "B":
+                Añadestock ();
+            break;
+            case "C":
+                RegistrarVenta();
+            break;
+            case "D":
+                VerHistorial();
+                
+            break;
+            case "E":
+                ModificarPrecio();
+            break;
+            case "S":
+                alert ("has salido");
+                prompt = ("has salido");
+            break;
+        }
+
+
+    }while (!salir);
+
+        function VerInventario () {
+            console.log("nombre precio stock" + nombreProducto1 + nombreProducto2 + nombreProducto3
+            + precioProducto1 + precioProducto2 + precioProducto3 
+            + stockProducto1 + stockProducto2 + stockProducto3 )
+            prompt ("nombre precio stock " 
+            + nombreProducto1 + nombreProducto2 + nombreProducto3
+            + precioProducto1 + precioProducto2 + precioProducto3 
+            + stockProducto1 + stockProducto2 + stockProducto3 
+            );
+        }
+
+        function Añadestock () {
+            var producto= prompt("ongresa el nombre del producto al que quieras añadir stock");
+            var decidete = prompt ("quiero añadir camisetas");
+            var decidete = prompt ("quiero añadir pantalones");
+            var decidete = prompt ("quiero añadir zapatillas");
+            
+        }  
+        function RegistrarVenta () {
+
+        }
+
+        function VerHistorial (){
+                alert = ("has registrado la venta");
+                prompt = ("has registrado la venta");
+        }
+
+        function ModificarPrecio (){
+
+        }
+
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+function manipularEventos() {
+// Capturar eventos
+document.captureEvents(Event.CLICK);
+document.onclick = function() {
+alert('Se ha hecho clic en el documento');
+};
+// Liberar eventos
+setTimeout(() => {
+document.releaseEvents(Event.CLICK);
+alert('Eventos liberados');
+}, 5000);
+}
+function cerrarDocumento() {
+// Cerrar el documento
+document.close();
+}
+function obtenerSeleccion() {
+// Obtener el texto seleccionado
+const seleccion = document.getSelection();
+alert('Texto seleccionado: ' + seleccion);
+}
+function manejarEvento(evento) {
+// Manejar un evento específico
+alert('Evento manejado: ' + evento.type);
+}
+function cargarInicio() {
+// Cargar la página de inicio
+window.location.href = 'about:home';
+}
+function abrirDocumento() {
+// Abrir un nuevo documento
+document.open();
+document.write('<h1>Nuevo Documento</h1>');
+document.close();
+}
+function escribirEnDocumento() {
+// Escribir en el documento
+document.write('Escribiendo en el documento...');
+document.writeln('Escribiendo con salto de línea.');
+}
+</script>
+</head>
+<body onload="manipularEventos()">
+    <h1>Ejemplo de Métodos del Objeto Document</h1>
+    <button onclick="cerrarDocumento()">Cerrar Documento</button>
+    <button onclick="obtenerSeleccion()">Obtener Selección</button>
+    <button onclick="manejarEvento(event)">Manejar Evento</button>
+    <button onclick="cargarInicio()">Cargar Inicio</button>
+    <button onclick="abrirDocumento()">Abrir Documento</button>
+    <button onclick="escribirEnDocumento()">Escribir en Documento</button>
+</body>
+</html>

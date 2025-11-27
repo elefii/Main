@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="formulario.php" method = "post">
+        Introduzca la cadena a buscar:
+        <input type="submit" value="aceptar" name="aceptar">
+
+        <input type="radio" name="sexo" value="m"checked>mujer
+        <input type="radio" name="sexo" value="h"checked>hombre
+        
+        <input type="button" name="actualizar" value="actualizar datos">
+        
+        <input type='hidden' name='username'value="$usuario">
+
+        <select multiple size="3" name="idiomas[]">
+            <option value="español" selected>español españita</option>
+            <option value="chino" selected>chino wo ai ni</option>
+            <option value="japones" selected>japones</option>
+            <option value="holandes" selected>el holandes errante</option>
+        </select>
+    </form>
+</body>
+</html>
